@@ -1,25 +1,27 @@
-"""Write the fridge-at-3-a.m. entry image to the output directory.
+"""One Image: The Fridge at 3 A.M. (round 2)
 
-The picture is a photo composite shipped with this repo as fridge.png:
-a pepperoni slice diving tip-first into a bowl of tomato soup inside a
-dark, lamp-lit fridge, with a cucumber slice floating in the soup like
-a pool float. This program just copies that file to entry.png.
+A 3 a.m. courtroom inside the fridge. A Swiss cheese judge in a legal
+wig presides over a rotting strawberry defendant, with a carton of
+eggs as the jury, lit by the fridge light in the dark kitchen.
+
+The image is a composite of freely licensed Wikimedia Commons photos
+(credits in README.md). This script copies the bundled PNG to the
+output directory as entry.png.
 """
 
 import os
 import shutil
-from pathlib import Path
 
 
-def main() -> None:
-    here = Path(__file__).resolve().parent
-    source = here / "fridge.png"
-    if not source.is_file():
-        raise FileNotFoundError(f"entry image missing: {source}")
-    # An empty MAKEFUN_OUTPUT_DIR counts as unset; fall back to /output.
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
-    output_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(source, output_dir / "entry.png")
+def main():
+    here = os.path.dirname(os.path.abspath(__file__))
+    src = os.path.join(here, "fridge.png")
+    if not os.path.isfile(src):
+        raise FileNotFoundError(f"bundled image missing: {src}")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    dst = os.path.join(out_dir, "entry.png")
+    shutil.copyfile(src, dst)
 
 
 if __name__ == "__main__":
